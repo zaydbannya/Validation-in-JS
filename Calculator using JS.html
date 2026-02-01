@@ -1,0 +1,101 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calculator using JS</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #222;
+        }
+        .calculator {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input {
+            width: 100%;
+            height: 50px;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+        button {
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="result" disabled>
+
+        <div>
+            <button onclick="clearScreen()">C</button>
+            <button onclick="setScreenValue('/')">/</button>
+            <button onclick="setScreenValue('*')">*</button>
+            <button onclick="setScreenValue('-')">-</button>
+        </div>
+
+        <div>
+            <button onclick="setScreenValue('7')">7</button>
+            <button onclick="setScreenValue('8')">8</button>
+            <button onclick="setScreenValue('9')">9</button>
+            <button onclick="setScreenValue('+')">+</button>
+        </div>
+
+        <div>
+            <button onclick="setScreenValue('4')">4</button>
+            <button onclick="setScreenValue('5')">5</button>
+            <button onclick="setScreenValue('6')">6</button>
+        </div>
+
+        <div>
+            <button onclick="setScreenValue('1')">1</button>
+            <button onclick="setScreenValue('2')">2</button>
+            <button onclick="setScreenValue('3')">3</button>
+        </div>
+
+        <div>
+            <button onclick="setScreenValue('0')">0</button>
+            <button onclick="setScreenValue('.')">.</button>
+            <button onclick="calculateResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        function clearScreen() {
+            document.getElementById("result").value = "";
+        }
+
+        function setScreenValue(value) {
+            document.getElementById("result").value += value;
+        }
+
+        function calculateResult() {
+            const resultElement = document.getElementById("result");
+            const expression = resultElement.value.trim();
+
+            if (expression === '') {
+                resultElement.value = '';
+                return;
+            }
+
+            try {
+                resultElement.value = eval(expression);
+            } catch (e) {
+                resultElement.value = 'Invalid expression';
+            }
+        }
+    </script>
+
+</body>
+</html>
